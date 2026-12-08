@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import S from "./style";
 import useAuthStore from "../../store/authStore";
-import { API_BASE_URL } from "../../config/api";
+import { loginMember } from "../../api/login";
 
 // 💡 이미지 파일 없이 사용할 눈 아이콘 SVG 컴포넌트
 const EyeIcon = ({ show }) => {
@@ -57,27 +57,8 @@ const Login = () => {
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[!@#])[\da-zA-Z!@#]{8,}$/;
 
-  const login = async (member) => {
-    const response = await fetch(`${API_BASE_URL}/auth/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify(member),
-    });
-
-    const resData = await response.json();
-
-    if (!response.ok) {
-      throw new Error(resData.message || "이메일 또는 비밀번호가 올바르지 않습니다.");
-    }
-
-    return resData;
-  };
-
   const loginMutation = useMutation({
-    mutationFn: login,
+    mutationFn: loginMember,
     onSuccess: (res) => {
       const userData = res.data || res;
       if (userData) {
